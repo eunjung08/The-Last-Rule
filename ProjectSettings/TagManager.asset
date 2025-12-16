@@ -6,6 +6,7 @@ TagManager:
   tags:
   - NPC
   - Enemy
+  - Trap1
   layers:
   - Default
   - TransparentFX

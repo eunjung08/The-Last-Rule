@@ -1,31 +1,31 @@
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class Player : MonoBehaviour
 {
-    public Vector2 inputVec;
-    Rigidbody2D rigid;
-    Quaternion rotation;
 
-    public float speed = 3;
-    bool ViewRight = true;
+    Quaternion rotation;        //방향
+    bool ViewRight = true;      //바라보는 방향
 
-    void Awake()
-    {
-        rigid = GetComponent<Rigidbody2D>();
-    }
+    //체력
+    public int hp = 10;
+
     void Update()
     {
-        inputVec.x = Input.GetAxisRaw("Horizontal");
-        inputVec.y = Input.GetAxisRaw("Vertical");
-
         ViewTurn();
     }
 
-    private void FixedUpdate()
+
+    public void Damage(int Damage)
     {
-        Vector2 nextVec = inputVec.normalized * speed * Time.fixedDeltaTime;
-        rigid.MovePosition(rigid.position + nextVec);
+        hp-= Damage;
+        if (hp <= 0)
+        {
+            hp = 0;
+            this.gameObject.SetActive(false);
+            Time.timeScale = 0;
+        }
     }
 
     void ViewTurn()

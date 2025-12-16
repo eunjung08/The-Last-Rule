@@ -4,13 +4,18 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;
+    public static GameManager instance;
 
-    public bool stage1_1;
+    public bool readStory1 = false;
+    public bool gameOver = false;
     
     void Awake()
     {
-        Instance = this;
+        instance = this;
+    }
+
+    void Update()
+    {
     }
 
 }
