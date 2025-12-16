@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
 
     public bool readStory1 = false;
     public bool gameOver = false;
+
+    public GameObject fog1;
     
     void Awake()
     {
@@ -16,6 +18,14 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (readStory1)
+        {
+            fog1.SetActive(false);
+        }
+        else
+        {
+            fog1.SetActive(true);
+        }
     }
 
 }
