@@ -15,12 +15,13 @@ public class Player : MonoBehaviour
 
     bool isTouchEnemy = false;  // 적과 닿아있는지
 
-    public int currentExp = 0;     // 경험치
-    public int level = 1;   //레벨
+    public int currentExp = 0;  // 경험치
+    public int level = 1;       // 레벨
 
     void Update()
     {
         ViewTurn();
+        MouseViewTurn();   // ⭐ 마우스 방향 바라보기 추가
 
         if (currentExp >= 5)
         {
@@ -36,12 +37,12 @@ public class Player : MonoBehaviour
         hp -= damage;
         sprite.color = Color.red;
 
-        // 🔥 여기서 바로 죽음 판정
         if (hp <= 0)
         {
             hp = 0;
-            StopAllCoroutines();     // 데미지 루프 중단
+            StopAllCoroutines();
             gameObject.SetActive(false);
+            GameManager.instance.GameOver = true;
             Time.timeScale = 0;
             yield break;
         }
@@ -52,7 +53,6 @@ public class Player : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         isDamage = false;
 
-        // 아직 적에 닿아있으면 다시 데미지
         if (isTouchEnemy)
         {
             StartCoroutine(DamageCoroutine(damage));
@@ -84,6 +84,23 @@ public class Player : MonoBehaviour
                 ViewRight = true;
                 transform.rotation = Quaternion.Euler(0, 0, 0);
             }
+        }
+    }
+
+    // ⭐ 마우스 위치 기준으로 방향 전환
+    void MouseViewTurn()
+    {
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+        if (mousePos.x < transform.position.x && ViewRight)
+        {
+            ViewRight = false;
+            transform.rotation = Quaternion.Euler(0, 180, 0);
+        }
+        else if (mousePos.x > transform.position.x && !ViewRight)
+        {
+            ViewRight = true;
+            transform.rotation = Quaternion.Euler(0, 0, 0);
         }
     }
 

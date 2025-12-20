@@ -9,6 +9,7 @@ TagManager:
   - Fog2
   - Enemy_1
   - Sword
+  - ExitDoor
   layers:
   - Default
   - TransparentFX

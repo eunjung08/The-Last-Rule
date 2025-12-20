@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.ComponentModel;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -15,8 +16,56 @@ public class Enemy : MonoBehaviour
 
     public Player player;
 
+    Rigidbody2D rigid;
+    public float speed = 2.5f;
+    public Rigidbody2D target;
+
+    // 생존 여부
+    public bool live = false;
+
+    // 타켓팅 여부
+    public bool targeting = false;
+
+    void Awake()
+    {
+        rigid = GetComponent<Rigidbody2D>();
+        live = true;
+    }
     void Update()
     {
+        if (GameManager.instance.startTargeting)
+        {
+            target = GameManager.instance.playerObj.GetComponent<Rigidbody2D>();
+            targeting = true;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (!live)
+        {
+            return;
+        }
+
+        if (targeting)
+        {
+            Vector2 dirVec = target.position - rigid.position;
+            Vector2 nextVec = dirVec.normalized * speed * Time.fixedDeltaTime;
+            rigid.MovePosition(rigid.position + nextVec);
+            rigid.velocity = Vector2.zero;
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (!live)
+        {
+            return;
+        }
+        if (targeting)
+        {
+            sprite.flipX = target.position.x > rigid.position.x;
+        }
     }
 
     IEnumerator DamageCoroutine(int damage)
@@ -32,6 +81,7 @@ public class Enemy : MonoBehaviour
             hp = 0;
             StopAllCoroutines();     // 데미지 루프 중단
             gameObject.SetActive(false);
+            GameManager.instance.killEnemy++;
             player.giveExp(3);
             yield break;
         }
@@ -72,5 +122,9 @@ public class Enemy : MonoBehaviour
         {
             isTouchSword = false;
         }
+    }
+
+    public void Targeting()
+    {
     }
 }
