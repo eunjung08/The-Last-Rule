@@ -12,6 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Stage1.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/Ending.unity
-    guid: 1535806d362058944be1dcddd0693ae1
+    path: Assets/Scenes/Endding.unity
+    guid: b2ecb4dc6c5b7304692b9ede313eb471
   m_configObjects: {}
