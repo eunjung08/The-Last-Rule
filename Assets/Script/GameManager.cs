@@ -46,6 +46,7 @@ public class GameManager : MonoBehaviour
         GameClearUI.SetActive(false);
         GameOver = false;
         GameClear = false;
+        Time.timeScale = 1;
     }
 
     void Update()
